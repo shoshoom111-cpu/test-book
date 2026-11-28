@@ -670,6 +670,14 @@ window.WARAQ_DATA = {
    ]
   },
   {
+   "key": "site_status",
+   "value": {
+    "closed": true,
+    "msg": "",
+    "at": "2026-11-26T15:52:28.787Z"
+   }
+  },
+  {
    "key": "social",
    "value": {
     "ig": "",
