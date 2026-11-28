@@ -1141,7 +1141,7 @@ body.dark #mob-search-results{background:#17120F;border-color:#352A23;}
 </script>
 <script>
 /* يتأكد أن الزائر يرى آخر نسخة مرفوعة (GitHub يحتفظ بالصفحة القديمة ١٠ دقائق) */
-var WARAQ_BUILD = '20261127105931';
+var WARAQ_BUILD = '20261128200620';
 (function(){
   if (WARAQ_BUILD === 'dev' || /[?&]preview=1/.test(location.search)) return;
   fetch('version.json?t=' + Date.now(), {cache: 'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
@@ -2661,14 +2661,19 @@ function applyClosed(rows) {
   if (st.closed && !staff) {
     if (!page) {
       page = document.createElement('div'); page.id = 'wq-closed'; page.setAttribute('role', 'main');
-      page.style.cssText = 'position:fixed;inset:0;z-index:99999;background:var(--paper,#FDFCFA);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px;';
-      page.innerHTML = '<div style="font-family:var(--display);font-size:64px;color:var(--orange,#7A1F2B);line-height:1.2">وَرَق</div><h1 style="font-family:var(--display);font-size:36px;color:var(--ink,#1F1A17)">الموقع مغلق مؤقتًا</h1><p id="wq-closed-msg" style="font-size:17px;color:var(--mid,#625A54);max-width:520px"></p>';
+      // نفس شكل صفحة إقفال الوكالة: الشعار صورة، والعنوان تحته تظليل، والرسالة، والصفحة اللي ورا ما تنلمس
+      var gr = (rows || []).filter(function(x) { return x.key === 'general'; })[0], g = gr ? (parseVal(gr.value) || {}) : {}, logo = g.masthead_logo_url || g.logo_url || '';
+      page.style.cssText = 'position:fixed;inset:0;z-index:99999;background:var(--paper,#FDFCFA);color:var(--ink,#1F1A17);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:12px;';
+      page.innerHTML = (logo ? '<img id="wq-closed-logo" alt="مجلة وَرَق" style="max-height:110px;max-width:80vw;width:auto;object-fit:contain">' : '<div style="font-family:var(--display);font-size:64px;color:var(--orange,#7A1F2B);line-height:1.2">وَرَق</div>') +
+        '<h1 style="font-family:var(--display);font-weight:800;font-size:34px;margin:0;color:var(--ink,#1F1A17);background:linear-gradient(rgba(122,31,43,.18),rgba(122,31,43,.18)) no-repeat right bottom .1em/100% .42em;padding:0 .08em">الموقع مغلق مؤقتًا</h1><p id="wq-closed-msg" style="font-size:17px;color:var(--mid,#625A54);max-width:520px;margin:0"></p>';
       document.body.appendChild(page);
+      if (logo) document.getElementById('wq-closed-logo').src = logo;
+      Array.prototype.forEach.call(document.body.children, function(el) { if (el !== page && el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE') el.setAttribute('inert', ''); });
     }
     document.getElementById('wq-closed-msg').textContent = st.msg || 'نرجع لكم قريب إن شاء الله.';
     document.documentElement.style.overflow = 'hidden';
     try { document.title = 'الموقع مغلق مؤقتًا — مجلة وَرَق'; } catch(e) {}
-  } else if (page) { page.remove(); document.documentElement.style.overflow = ''; }
+  } else if (page) { page.remove(); document.documentElement.style.overflow = ''; Array.prototype.forEach.call(document.body.children, function(el) { el.removeAttribute('inert'); }); }
   if (st.closed && staff) {
     if (!bar) { bar = document.createElement('div'); bar.id = 'wq-closed-bar'; bar.setAttribute('role', 'status'); bar.style.cssText = 'position:sticky;top:0;z-index:9999;background:#7A1F2B;color:#fff;text-align:center;padding:8px 12px;font-size:14px;'; bar.textContent = 'الموقع مقفل للزوار الحين. تشوفينه لأنك من فريق المجلة. تفتحينه من لوحة التحكم.'; document.body.insertBefore(bar, document.body.firstChild); }
   } else if (bar) bar.remove();
