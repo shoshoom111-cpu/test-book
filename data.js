@@ -674,7 +674,7 @@ window.WARAQ_DATA = {
    "value": {
     "closed": true,
     "msg": "",
-    "at": "2026-11-26T15:52:28.787Z"
+    "at": "2026-11-28T17:09:33.825Z"
    }
   },
   {
