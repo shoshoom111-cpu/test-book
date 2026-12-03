@@ -543,20 +543,20 @@ window.WARAQ_DATA = {
   {
    "key": "general",
    "value": {
-    "topbar": "",
-    "nl_title": "اشترك في وَرَق مجاناً",
-    "footer_logo_url": "https://i.postimg.cc/sx70TWSS/w-r-q.png",
-    "header_bg": null,
-    "tagline": "",
-    "footer_tag": "مجلة ورق شهرية رقمية مجانية",
-    "nl_btn": "اشترك الآن",
-    "name": "وَرَق ",
     "nl_desc": "احصل على كل عدد جديد مباشرة في بريدك الإلكتروني",
-    "masthead_logo_url": null,
+    "footer_tag": "مجلة ورق شهرية رقمية مجانية",
+    "name": "وَرَق ",
+    "nl_btn": "اشترك الآن",
+    "footer_logo_url": null,
+    "mh_right": "رقمية \nشهرية\nمجانية",
+    "topbar": "",
     "copyright": "© ٢٠٢٦  جميع الحقوق محفوظة",
-    "logo_url": "https://i.postimg.cc/0Nj7CJJb/tsmym-bdwn-ʿnwan.png",
+    "header_bg": null,
+    "nl_title": "اشترك في وَرَق مجاناً",
     "mh_left": "العدد الخامس\n٢٠٢٦",
-    "mh_right": "رقمية \nشهرية\nمجانية"
+    "tagline": "",
+    "logo_url": "https://i.postimg.cc/0Nj7CJJb/tsmym-bdwn-ʿnwan.png",
+    "masthead_logo_url": null
    }
   },
   {
@@ -596,8 +596,8 @@ window.WARAQ_DATA = {
    "value": {
     "num": "الخامس",
     "date": "سبتمبر 2026",
-    "hero_title": "إفتتاح وكالة ورق",
-    "hero_body": "اااااا",
+    "hero_title": "إفتتاح وكالة رحلة ورق",
+    "hero_body": "تم بحمد لله افتتاح وكالة رحلة ورق للدعاية والاعلان، المختصة بتسويق الكتب ودعم الكُتاب!",
     "hero_badge": "إعلان",
     "hero_by": "شروق الجدعاني",
     "quote": "أن تضيء شمعة صغيرة خير لك من أن تنفق عمرك تلعن الظلام",
@@ -664,17 +664,17 @@ window.WARAQ_DATA = {
    "key": "side_items",
    "value": [
     {
-     "title": "بب",
-     "meta": "ببب"
+     "title": "استقبال الكُتاب الصحفيين ",
+     "meta": "لمن يبحث عن مجلة يكتب فيها بأريحيه وتوصل للجمهور الخاص بفكرته، يرسل لنا بالإيميل!"
     }
    ]
   },
   {
    "key": "site_status",
    "value": {
-    "closed": true,
+    "closed": false,
     "msg": "",
-    "at": "2026-11-28T17:09:33.825Z"
+    "at": "2026-12-02T11:36:07.664Z"
    }
   },
   {
@@ -696,7 +696,8 @@ window.WARAQ_DATA = {
    "key": "ticker",
    "value": [
     "موقع مجلة وَرَق بحلة جديدة",
-    "إستقلال مجلة وَرَق "
+    "إستقلال مجلة وَرَق ",
+    "إطلاق وكالة رحلة ورق للدعاية والاعلان"
    ]
   },
   {
