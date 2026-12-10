@@ -951,18 +951,13 @@ body.dark #mob-search-results{background:#17120F;border-color:#352A23;}
   <div class="nl-title" id="nl-title">اشترك في وَرَق مجاناً</div>
   <div class="nl-sub" id="nl-sub">احصل على كل عدد جديد في بريدك الإلكتروني</div>
   <div class="nl-form"><input class="nl-input" type="email" placeholder="بريدك الإلكتروني" id="nl-input" aria-label="بريدك الإلكتروني"><button type="button" class="nl-btn" id="nl-btn">اشترك الآن</button></div>
-  <div class="nl-contact">
-    <div class="nl-contact-title">تريد المشاركة في الأعداد القادمة؟</div>
-    <div class="nl-contact-sub">أرسل مقالتك أو مشاركتك على</div>
-    <a class="nl-mail" href="mailto:waraq.adab@gmail.com">waraq.adab@gmail.com</a>
-  </div>
 </div>
 </div>
 <footer class="footer" data-section="footer"><div class="ft">
   <div><div class="ft-logo" id="ft-logo">وَرَق</div><div class="ft-tag" id="ft-tag">مجلة وَرَق<br>شهرية · رقمية · مجانية</div></div>
   <div class="ft-col"><h4>أقسام الموقع</h4><a id="fl-home">الرئيسية</a><a id="fl-issue">العدد الحالي</a><a id="fl-books">الكتب</a><a id="fl-arts">مقالات</a><a id="fl-arch">الأرشيف</a><a id="fl-writers">الكتّاب</a></div>
   <div class="ft-col" id="ft-contact"><h4>تواصل معنا</h4></div>
-  <div class="ft-col"><h4>المركز</h4><a href="login.html">دخول المحررين</a><a href="mailto:waraq.adab@gmail.com">راسلنا</a></div>
+  <div class="ft-col"><h4>المجلة</h4><a href="login.html">دخول المحررين</a></div>
 </div>
 <div class="ft-btm" style="max-width:1200px;margin:16px auto 0;"><span class="ft-copy" id="ft-copy">© ٢٠٢٦ مجلة وَرَق</span><div style="display:flex;gap:6px;"></div></div>
 </footer>
@@ -1821,6 +1816,7 @@ function applySocialLinks(list) {
 }
 function applyContacts(so) {
   var col = document.getElementById('ft-contact') || (document.querySelector('#ft-store') && document.querySelector('#ft-store').parentNode);
+  setTimeout(function () { var c = document.getElementById('ft-contact'); if (c) c.style.display = c.querySelector('a') ? '' : 'none'; }, 0);
   if (col) {
     [['wa', 'WhatsApp'], ['email', null]].forEach(function(p) {
       var id = 'ft-' + p[0], a = document.getElementById(id), v = so[p[0]];

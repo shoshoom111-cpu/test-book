@@ -649,12 +649,12 @@ window.WARAQ_DATA = {
   {
    "key": "social",
    "value": {
-    "ig": "",
-    "tt": "",
+    "brevo": "https://40fa257e.sibforms.com/serve/MUIFAAs2t8JnEnpIIb1YPZxp7s4j_iXpDl_WtHY_-0QqhqEVZNs3CMt-PkfSH1zFAn6r8lu4r6js89HhDhZnRctmIuvZUaGkuCCYbb5TFO4eze5ygb4m_pmLV0vIh0vpaDN5rTLB5lZEe54AM64AahtkkqXhxzdF_ovfa5HtpP6fhablxTMncfvGwZfmyTihg5YRHm9Uw9QKPzoGpg==",
+    "email": "",
     "store": "",
     "wa": "",
-    "email": "waraq.adab@gmail.com",
-    "brevo": "https://40fa257e.sibforms.com/serve/MUIFAAs2t8JnEnpIIb1YPZxp7s4j_iXpDl_WtHY_-0QqhqEVZNs3CMt-PkfSH1zFAn6r8lu4r6js89HhDhZnRctmIuvZUaGkuCCYbb5TFO4eze5ygb4m_pmLV0vIh0vpaDN5rTLB5lZEe54AM64AahtkkqXhxzdF_ovfa5HtpP6fhablxTMncfvGwZfmyTihg5YRHm9Uw9QKPzoGpg=="
+    "tt": "",
+    "ig": ""
    }
   },
   {
