@@ -772,7 +772,7 @@ input[type=color]{border-radius:2px;}
               <input type="hidden" id="nb-g" value="رعب">
             </div>
             <div class="fg"><label>التقييم</label><select id="nb-s"><option value="★★★★★">★★★★★</option><option value="★★★★☆">★★★★☆</option><option value="★★★☆☆">★★★☆☆</option><option value="★★☆☆☆">★★☆☆☆</option></select></div>
-            <div class="fg"><label>رابط الشراء</label><input type="url" id="nb-u" value="https://adab-book.com/"></div>
+            <div class="fg"><label>رابط الشراء</label><input type="url" id="nb-u" value=""></div>
             <div class="fg"><label>لون البطاقة</label><select id="nb-c"><option value="#4E151C">عنابي جلدي</option><option value="#22305E">كحلي</option><option value="#2E6B64">زمردي</option><option value="#6B4A2B">بني جلدي</option><option value="#B8893B">ذهبي مذهّب</option><option value="#1A7A7A">فيروزي</option><option value="#C94B1E">برتقالي</option><option value="#412402">بني</option><option value="#26215C">بنفسجي</option><option value="#633806">ذهبي داكن</option><option value="#085041">أخضر</option><option value="#0E0E0E">أسود</option><option value="#7B2D8B">أرجواني</option></select></div>
             <div class="fg" style="grid-column:1/-1;"><label>صورة الغلاف (رابط أو رفع من جهازك)</label><input type="url" id="nb-img" placeholder="https://i.imgur.com/..."></div>
           </div>
@@ -993,7 +993,7 @@ input[type=color]{border-radius:2px;}
               <img id="banner-preview-img" src="" style="width:100%;max-height:200px;object-fit:cover;display:block;">
             </div>
             <div class="fg"><label>رابط صورة البانر</label><input type="url" id="s-banner-url" placeholder="https://i.imgur.com/banner.jpg" oninput="prevBanner()"></div>
-            <div class="fg"><label>رابط البانر (يفتح عند الضغط)</label><input type="url" id="s-banner-link" placeholder="https://adab-book.com/"></div>
+            <div class="fg"><label>رابط البانر (يفتح عند الضغط)</label><input type="url" id="s-banner-link" placeholder="https://"></div>
             <div style="font-size:11px;color:var(--mid);">يظهر البانر أسفل شريط الأخبار — مناسب للإعلان عن إصدارات جديدة</div>
           </div>
         </div>
@@ -1010,7 +1010,7 @@ input[type=color]{border-radius:2px;}
               <div class="fg"><label>عنوان الكتاب *</label><input type="text" id="mp-title" placeholder="جحيم العابرين" oninput="syncMpPreview()"></div>
               <div class="fg"><label>اسم الكاتب</label><input type="text" id="mp-author" placeholder="مجلة وَرَق" oninput="syncMpPreview()"></div>
               <div class="fg"><label>لون غلاف الكتاب</label><select id="mp-color" onchange="syncMpPreview()"><option value="#4E151C">عنابي جلدي</option><option value="#22305E">كحلي</option><option value="#2E6B64">زمردي</option><option value="#6B4A2B">بني جلدي</option><option value="#B8893B">ذهبي مذهّب</option><option value="#412402">بني</option><option value="#1A7A7A">فيروزي</option><option value="#C94B1E">برتقالي</option><option value="#26215C">بنفسجي</option><option value="#633806">ذهبي</option><option value="#0E0E0E">أسود</option></select></div>
-              <div class="fg"><label>رابط الشراء</label><input type="url" id="mp-url" value="https://adab-book.com/"></div>
+              <div class="fg"><label>رابط الشراء</label><input type="url" id="mp-url" value=""></div>
             </div>
             <div class="fg"><label>وصف مختصر</label><textarea id="mp-desc" rows="2" placeholder="وصف مختصر للكتاب..."></textarea></div>
             <div class="fg"><label>صورة غلاف الكتاب (اختياري)</label><input type="url" id="mp-img" placeholder="https://i.imgur.com/..."></div>
@@ -3317,7 +3317,7 @@ async function loadHomepageSettings() {
     sv('mp-author', s.month_pick.author || '');
     sv('mp-desc', s.month_pick.desc || '');
     sv('mp-color', s.month_pick.color || '#412402');
-    sv('mp-url', s.month_pick.url || 'https://adab-book.com/');
+    sv('mp-url', s.month_pick.url || '');
     sv('mp-img', s.month_pick.image || '');
     syncMpPreview();
   }

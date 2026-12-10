@@ -818,7 +818,7 @@ body.dark #mob-search-results{background:#17120F;border-color:#352A23;}
 <body>
 <a class="skip-link" href="#" id="skip-main">تخطَّ إلى المحتوى</a>
 <div id="a11y-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
-<div class="topbar"><div class="topbar-in"><span class="topbar-text" id="tb-txt">مجلة وَرَق</span><div class="tb-links"><a id="ig-lnk" href="https://www.instagram.com/servicesbook1" target="_blank" rel="noopener noreferrer">Instagram</a><a id="tt-lnk" href="https://www.tiktok.com/@adab_book" target="_blank" rel="noopener noreferrer">TikTok</a><a id="store-lnk" href="https://adab-book.com/" target="_blank" rel="noopener noreferrer">المتجر</a></div></div></div>
+<div class="topbar"><div class="topbar-in"><span class="topbar-text" id="tb-txt">مجلة وَرَق</span><div class="tb-links"></div></div></div>
 <!-- BANNER -->
 <div class="site-banner" id="site-banner">
   <img id="banner-img" src="" alt="إعلان">
@@ -961,10 +961,10 @@ body.dark #mob-search-results{background:#17120F;border-color:#352A23;}
 <footer class="footer" data-section="footer"><div class="ft">
   <div><div class="ft-logo" id="ft-logo">وَرَق</div><div class="ft-tag" id="ft-tag">مجلة وَرَق<br>شهرية · رقمية · مجانية</div></div>
   <div class="ft-col"><h4>أقسام الموقع</h4><a id="fl-home">الرئيسية</a><a id="fl-issue">العدد الحالي</a><a id="fl-books">الكتب</a><a id="fl-arts">مقالات</a><a id="fl-arch">الأرشيف</a><a id="fl-writers">الكتّاب</a></div>
-  <div class="ft-col"><h4>تواصل معنا</h4><a id="ft-ig" href="https://www.instagram.com/servicesbook1" target="_blank" rel="noopener noreferrer">Instagram</a><a id="ft-tt" href="https://www.tiktok.com/@adab_book" target="_blank" rel="noopener noreferrer">TikTok</a><a id="ft-store" href="https://adab-book.com/" target="_blank" rel="noopener noreferrer">المتجر</a></div>
+  <div class="ft-col" id="ft-contact"><h4>تواصل معنا</h4></div>
   <div class="ft-col"><h4>المركز</h4><a href="login.html">دخول المحررين</a><a href="mailto:waraq.adab@gmail.com">راسلنا</a></div>
 </div>
-<div class="ft-btm" style="max-width:1200px;margin:16px auto 0;"><span class="ft-copy" id="ft-copy">© ٢٠٢٦ مجلة وَرَق</span><div style="display:flex;gap:6px;"><a class="ft-soc" style="background:#2E3FA8;" href="https://www.instagram.com/servicesbook1" target="_blank" rel="noopener noreferrer">Instagram</a><a class="ft-soc" style="background:#B4442A;" href="https://www.tiktok.com/@adab_book" target="_blank" rel="noopener noreferrer">TikTok</a><a class="ft-soc" style="background:#6B4A2B;" href="https://adab-book.com/" target="_blank" rel="noopener noreferrer">المتجر</a></div></div>
+<div class="ft-btm" style="max-width:1200px;margin:16px auto 0;"><span class="ft-copy" id="ft-copy">© ٢٠٢٦ مجلة وَرَق</span><div style="display:flex;gap:6px;"></div></div>
 </footer>
 </div>
 
@@ -1390,8 +1390,9 @@ function openBook(id) {
   var pills = []; try { pills = b.pills ? (typeof b.pills==='string' ? JSON.parse(b.pills) : b.pills) : []; } catch(e) { pills = []; }
   document.getElementById('sb-pills').innerHTML = pills.map(function(p) { return '<span class="sb-pill">' + p + '</span>'; }).join('');
   var buyBtn = document.getElementById('sb-buy');
-  var bUrl = (b.url && typeof b.url==='string' && b.url.trim()) ? b.url.trim() : 'https://adab-book.com/';
-  buyBtn.onclick = function() { window.open(bUrl, '_blank'); };
+  var bUrl = (b.url && typeof b.url==='string' && b.url.trim()) ? b.url.trim() : '';
+  buyBtn.style.display = bUrl ? '' : 'none';
+  buyBtn.onclick = function() { if (bUrl) window.open(bUrl, '_blank'); };
   var rel = document.getElementById('rel-books');
   rel.innerHTML = '';
   // كتب مشابهة: نفس الكاتب أو التصنيف أولاً، ثم اختيار عشوائي يتغير في كل زيارة
@@ -2689,7 +2690,7 @@ function applySettings(rows) {
     if (s.general.name) { var nameEls = document.querySelectorAll('#mh-name[data-text-logo], .header-logo-text, #ft-logo-text, .nl-logo-text'); nameEls.forEach(function(el){ if(el) el.textContent = s.general.name; }); }
     se('mh-tag', s.general.tagline); se('tb-txt', s.general.topbar); seH('ft-tag', s.general.footer_tag); se('ft-copy', s.general.copyright); se('nl-title', s.general.nl_title); se('nl-sub', s.general.nl_desc);
   }
-  if (s.social) { if (s.social.ig) { document.getElementById('ig-lnk').href = s.social.ig; document.getElementById('ft-ig').href = s.social.ig; } if (s.social.tt) { document.getElementById('tt-lnk').href = s.social.tt; document.getElementById('ft-tt').href = s.social.tt; } if (s.social.store) { document.getElementById('store-lnk').href = s.social.store; document.getElementById('ft-store').href = s.social.store; } if (s.social.brevo) window._brevoUrl = s.social.brevo; }
+  if (s.social) { if (s.social.ig) { (document.getElementById('ig-lnk')||{}).href = s.social.ig; (document.getElementById('ft-ig')||{}).href = s.social.ig; } if (s.social.tt) { (document.getElementById('tt-lnk')||{}).href = s.social.tt; (document.getElementById('ft-tt')||{}).href = s.social.tt; } if (s.social.store) { (document.getElementById('store-lnk')||{}).href = s.social.store; (document.getElementById('ft-store')||{}).href = s.social.store; } if (s.social.brevo) window._brevoUrl = s.social.brevo; }
   if (s.ticker && s.ticker.length) { var t = document.getElementById('ticker-track'); if (t) t.innerHTML = s.ticker.concat(s.ticker).map(function(x) { return '<span>' + x + '</span>'; }).join(''); }
   var si = document.getElementById('side-items'); if (si) { if (s.side_items && s.side_items.length) { si.innerHTML = s.side_items.map(function(i) { return '<div class="side-item" data-bid="'+(i.id||'')+'"><div class="si-badge"></div><div class="si-title">' + (i.title||'') + '</div><div class="si-meta">' + (i.meta||'') + '</div></div>'; }).join(''); } else if (Array.isArray(s.side_items)) { si.innerHTML = ''; } }
   if (s.banner && s.banner.url) {
@@ -2727,7 +2728,7 @@ function applySettings(rows) {
     if (mp) mp.style.display = 'block';
     se('mp-title', s.month_pick.title); se('mp-author', s.month_pick.author); se('mp-desc', s.month_pick.desc);
     var mpbtn = document.getElementById('mp-btn');
-    if (mpbtn) { mpbtn.href = (s.month_pick.url && s.month_pick.url.trim()) ? s.month_pick.url : 'https://adab-book.com/'; mpbtn.target = '_blank'; }
+    if (mpbtn) { var mpu = (s.month_pick.url && s.month_pick.url.trim()) ? s.month_pick.url.trim() : ''; if (mpu) { mpbtn.href = mpu; mpbtn.target = '_blank'; mpbtn.style.display = ''; } else { mpbtn.removeAttribute('href'); mpbtn.style.display = 'none'; } }
     var mpc = document.getElementById('mp-cover'); var mpct = document.getElementById('mp-cover-t');
     if (mpc) mpc.style.background = s.month_pick.color || '#6B4A2B';
     if (mpct) mpct.textContent = s.month_pick.title;
