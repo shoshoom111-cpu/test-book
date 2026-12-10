@@ -553,7 +553,7 @@ input[type=color]{border-radius:2px;}
               <div style="text-align:center;"><div class="lp-logo" id="lpv-name">وَرَق</div><div class="lp-tag" id="lpv-tag">مجلة وَرَق الشهرية</div></div>
               <div class="lp-meta right">رقمية<br>شهرية<br>مجانية</div>
             </div>
-            <div class="lp-ticker" id="lpv-ticker">◄ كتاب الشهر: خوف — أسامة المسلم &nbsp;◄ إصدارات جديدة من المركز</div>
+            <div class="lp-ticker" id="lpv-ticker">◄ كتاب الشهر: خوف — أسامة المسلم &nbsp;◄ إصدارات جديدة من المجلة</div>
             <div style="display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-top:8px;">
               <div>
                 <span class="lp-hero-badge" id="lpv-badge" style="background:var(--teal);">كتاب الشهر</span>
@@ -561,7 +561,7 @@ input[type=color]{border-radius:2px;}
                 <div class="lp-hero-body" id="lpv-body">في روايته يأخذنا أسامة المسلم إلى عوالم مظلمة...</div>
               </div>
               <div style="border-right:1px solid #1e1e1e;padding-right:10px;">
-                <div style="font-size:9px;color:#444;border-bottom:1px solid #1e1e1e;padding-bottom:5px;margin-bottom:6px;">جديد المركز</div>
+                <div style="font-size:9px;color:#444;border-bottom:1px solid #1e1e1e;padding-bottom:5px;margin-bottom:6px;">جديد المجلة</div>
                 <div style="font-size:10px;color:#888;padding:4px 0;border-bottom:1px solid #111;">التنين الأسود</div>
                 <div style="font-size:10px;color:#888;padding:4px 0;border-bottom:1px solid #111;">جحيم العابرين</div>
                 <div style="font-size:10px;color:#888;padding:4px 0;">ديوان الظل</div>
@@ -607,7 +607,7 @@ input[type=color]{border-radius:2px;}
             <div class="fg"><label>اقتباس الشهر</label><input type="text" id="s-quote" value="لا تقرأ لتنهي الكتاب، بل لتبدأ حياة جديدة"></div>
             <div class="two">
               <div class="fg"><label>نص زر الغلاف <span class="sub">(فارغ = بدون زر)</span></label><input type="text" id="s-hbtn" placeholder="اقرأ المزيد"></div>
-              <div class="fg"><label>رابط الزر</label><select id="s-hlink-kind" onchange="heroLinkUI()"><option value="url">رابط خارجي</option><option value="book">كتاب من المركز</option></select><input type="text" id="s-hlink" placeholder="https://..." style="margin-top:6px;"><select id="s-hlink-book" style="margin-top:6px;display:none;"></select></div>
+              <div class="fg"><label>رابط الزر</label><select id="s-hlink-kind" onchange="heroLinkUI()"><option value="url">رابط خارجي</option><option value="book">كتاب من المجلة</option></select><input type="text" id="s-hlink" placeholder="https://..." style="margin-top:6px;"><select id="s-hlink-book" style="margin-top:6px;display:none;"></select></div>
             </div>
           </div>
         </div>
@@ -624,7 +624,7 @@ input[type=color]{border-radius:2px;}
 
         <!-- SIDE ITEMS -->
         <div class="card">
-          <div class="card-hd"><span class="card-title">الشريط الجانبي — جديد المركز</span><button class="btn p sm" onclick="addSideItem()">إضافة +</button></div>
+          <div class="card-hd"><span class="card-title">الشريط الجانبي — جديد المجلة</span><button class="btn p sm" onclick="addSideItem()">إضافة +</button></div>
           <div class="card-body" id="side-list">
             <div class="irow"><div class="iinfo"><input type="text" value="التنين الأسود" style="margin-bottom:5px;"><input type="text" value="فاطمة النجار · فانتازيا"></div><button class="bsm r" onclick="this.closest('.irow').remove()">حذف</button></div>
             <div class="irow"><div class="iinfo"><input type="text" value="جحيم العابرين" style="margin-bottom:5px;"><input type="text" value="رواية · إصدار هذا الشهر"></div><button class="bsm r" onclick="this.closest('.irow').remove()">حذف</button></div>
@@ -2085,8 +2085,8 @@ function resetIdentity(){ idFill(ID_DEFAULT); toast('تمت استعادة ال�
 
 // ══ أقسام الصفحة الرئيسية ══
 var LAY_KEYS = ['hero','ticker','books','articles','mostread','news','archive','monthpick','newsletter'];
-var LAY_NAMES = {mostread:'الأكثر قراءة',hero:'الغلاف وكتاب الشهر',ticker:'شريط الأخبار المتحرك',books:'إصدارات المركز (الكتب)',articles:'المقالات',news:'الأخبار',archive:'أرشيف الأعداد',monthpick:'توصية الشهر',newsletter:'الاشتراك والمشاركة'};
-var LAY_TITLES = {mostread:'الأكثر قراءة',books:'إصدارات المركز',articles:'المقالات',news:'الأخبار',archive:'أرشيف الأعداد'};
+var LAY_NAMES = {mostread:'الأكثر قراءة',hero:'الغلاف وكتاب الشهر',ticker:'شريط الأخبار المتحرك',books:'إصدارات المجلة (الكتب)',articles:'المقالات',news:'الأخبار',archive:'أرشيف الأعداد',monthpick:'توصية الشهر',newsletter:'الاشتراك والمشاركة'};
+var LAY_TITLES = {mostread:'الأكثر قراءة',books:'إصدارات المجلة',articles:'المقالات',news:'الأخبار',archive:'أرشيف الأعداد'};
 var LAY_COUNTS = {mostread:5,books:4,articles:4,news:4,archive:5};
 var _layout = null;
 function layDefault(){ return {order:LAY_KEYS.slice(), hidden:[], titles:Object.assign({},LAY_TITLES), counts:Object.assign({},LAY_COUNTS)}; }
@@ -2830,7 +2830,7 @@ var UI_LABELS = [
   ['page_news','عنوان صفحة الأخبار','الأخبار'],['page_news_sub','وصف صفحة الأخبار','آخر الأخبار'],['page_arch','عنوان صفحة الأرشيف','أرشيف الأعداد'],['page_arch_sub','وصف صفحة الأرشيف','كل إصدارات مجلة وَرَق'],
   ['page_writers','عنوان صفحة الكتّاب','الكتّاب'],['page_writers_sub','وصف صفحة الكتّاب','كتّاب مجلة وَرَق'],
   ['sub_btn','زر الاشتراك في الأعلى','اشترك مجاناً'],['login_btn','زر دخول المحررين','دخول المحررين'],['nl_btn','زر الاشتراك في الأسفل','اشترك الآن'],
-  ['hero_badge','شارة كتاب الشهر','كتاب الشهر'],['side_hd','عنوان «جديد المركز»','جديد المركز'],['quote_attr','توقيع الاقتباس','— اقتباس الشهر'],
+  ['hero_badge','شارة كتاب الشهر','كتاب الشهر'],['side_hd','عنوان «جديد المجلة»','جديد المجلة'],['quote_attr','توقيع الاقتباس','— اقتباس الشهر'],
   ['mp_label','عنوان توصية الشهر','توصية الشهر'],['mp_btn','زر توصية الشهر','احصل على الكتاب'],['more_books','رابط «كل الكتب»','الكتب كلها ←'],
   ['more_arts','رابط «كل المقالات»','كل المقالات ←'],['more_news','رابط «كل الأخبار»','كل الأخبار ←'],['more_arch','رابط «كل الأعداد»','عرض الكل ←'],
   ['nl_contact_title','عنوان «تريد المشاركة»','تريد المشاركة في الأعداد القادمة؟'],['nl_contact_sub','نص «أرسل مقالتك»','أرسل مقالتك أو مشاركتك على']
@@ -2838,7 +2838,7 @@ var UI_LABELS = [
 var UI_HIDE = [
   ['topbar','الشريط العلوي (روابط التواصل)'],['search','زر البحث'],['dark','زر الوضع الليلي'],['login_btn','زر دخول المحررين'],['sub_btn','زر الاشتراك في الأعلى'],
   ['nav_issue','رابط «العدد الحالي»'],['nav_books','رابط «الكتب»'],['nav_articles','رابط «مقالات»'],['nav_archive','رابط «الأرشيف»'],['nav_news','رابط «أخبار»'],['nav_writers','رابط «الكتّاب»'],
-  ['mh_meta','النصان بجانب الشعار (الاثنان)'],['mh_left','النص يمين الشعار (العدد والتاريخ)'],['mh_right','النص يسار الشعار (رقمية/شهرية)'],['mh_tag','وصف المجلة تحت الشعار'],['hero_side','الصفحة اليسرى (جديد المركز والاقتباس)'],['side_list','قائمة «جديد المركز»'],['quote','اقتباس الشهر'],
+  ['mh_meta','النصان بجانب الشعار (الاثنان)'],['mh_left','النص يمين الشعار (العدد والتاريخ)'],['mh_right','النص يسار الشعار (رقمية/شهرية)'],['mh_tag','وصف المجلة تحت الشعار'],['hero_side','الصفحة اليسرى (جديد المجلة والاقتباس)'],['side_list','قائمة «جديد المجلة»'],['quote','اقتباس الشهر'],
   ['more_links','روابط «عرض الكل» في الأقسام'],['nl_contact','فقرة «تريد المشاركة»'],['ft_social','أزرار التواصل أسفل الفوتر'],['back_top','زر العودة للأعلى']
 ];
 function uiLoad(s){
@@ -3097,7 +3097,7 @@ function wrapHistory(client){
     return q;
   };
 }
-var HIST_NAMES={social_links:'حسابات التواصل',social:'روابط التواصل',design:'الألوان والخطوط',layout:'أقسام الصفحة الرئيسية',ui:'الأزرار والقائمة',blocks:'الأقسام المخصصة',pages:'الصفحات',general:'معلومات المجلة',issue:'الخبر الرئيسي',ticker:'شريط الأخبار',side_items:'جديد المركز',social:'روابط التواصل',banner:'البانر',month_pick:'توصية الشهر',archive:'الأرشيف',hero_rotation:'تبديل الغلاف',authors:'الكتّاب',sections_order:'ترتيب الأقسام (قديم)'};
+var HIST_NAMES={social_links:'حسابات التواصل',social:'روابط التواصل',design:'الألوان والخطوط',layout:'أقسام الصفحة الرئيسية',ui:'الأزرار والقائمة',blocks:'الأقسام المخصصة',pages:'الصفحات',general:'معلومات المجلة',issue:'الخبر الرئيسي',ticker:'شريط الأخبار',side_items:'جديد المجلة',social:'روابط التواصل',banner:'البانر',month_pick:'توصية الشهر',archive:'الأرشيف',hero_rotation:'تبديل الغلاف',authors:'الكتّاب',sections_order:'ترتيب الأقسام (قديم)'};
 async function loadHistory(){
   var el=document.getElementById('history-list'); if(!el)return;
   el.innerHTML='<div class="empty">جاري التحميل...</div>';
