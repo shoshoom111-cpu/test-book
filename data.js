@@ -431,39 +431,7 @@ window.WARAQ_DATA = {
  "settings": [
   {
    "key": "archive",
-   "value": [
-    {
-     "date": "سبتمبر ٢٠٢٦",
-     "num": "الخامس",
-     "pdf": "file:fmwdn7m8wzh0",
-     "color": "#26215C"
-    },
-    {
-     "pdf": "file:fmwfa8ipubxe",
-     "date": "أغسطس ٢٠٢٦",
-     "color": "#633806",
-     "num": "الرابع"
-    },
-    {
-     "date": "يوليو ٢٠٢٦",
-     "pdf": "file:fmwfabmob16l",
-     "publish_at": null,
-     "num": "الثالث",
-     "color": "#C94B1E"
-    },
-    {
-     "pdf": "file:fmwfavfb9f2d",
-     "date": "يونيو ٢٠٢٦",
-     "color": "#26215C",
-     "num": "الثاني"
-    },
-    {
-     "num": "الأول",
-     "date": "مايو ٢٠٢٦",
-     "color": "#1A7A7A",
-     "pdf": "file:fmwfaxjhd0wf"
-    }
-   ]
+   "value": []
   },
   {
    "key": "authors",
