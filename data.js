@@ -363,21 +363,22 @@ window.WARAQ_DATA = {
   {
    "key": "general",
    "value": {
-    "topbar": "",
-    "copyright": "© ٢٠٢٦  جميع الحقوق محفوظة",
-    "mh_right": "رقمية \nشهرية\nمجانية",
-    "name": "وَرَق ",
-    "tagline": "",
-    "masthead_logo_url": null,
-    "footer_logo_url": null,
-    "header_bg": null,
-    "nl_btn": "اشترك الآن",
-    "nl_title": "اشترك في وَرَق مجاناً",
-    "logo_url": "https://i.postimg.cc/0Nj7CJJb/tsmym-bdwn-ʿnwan.png",
-    "nl_desc": "احصل على كل عدد جديد مباشرة في بريدك الإلكتروني",
     "footer_tag": "مجلة ورق شهرية رقمية مجانية",
+    "nl_btn": "اشترك الآن",
+    "tagline": "",
+    "name": "وَرَق ",
+    "logo_url": "https://i.postimg.cc/0Nj7CJJb/tsmym-bdwn-ʿnwan.png",
+    "nl_title": "اشترك في وَرَق مجاناً",
+    "header_bg": null,
     "mh_left": "العدد الخامس\n٢٠٢٦",
-    "nl_mail": "waraq.magazine@gmail.com"
+    "copyright": "© ٢٠٢٦  جميع الحقوق محفوظة",
+    "footer_logo_url": null,
+    "nl_desc": "احصل على كل عدد جديد مباشرة في بريدك الإلكتروني",
+    "nl_mail": "waraq.magazine@gmail.com",
+    "topbar": "",
+    "masthead_logo_url": null,
+    "mh_right": "رقمية \nشهرية\nمجانية",
+    "nl_note": "لمشاركتنا مقالاتكم :"
    }
   },
   {
