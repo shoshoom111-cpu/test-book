@@ -238,7 +238,8 @@ img{max-width:100%;}
 .nl-contact{margin-top:36px;padding-top:26px;border-top:1px dotted #C8BBA6;}
 .nl-contact-title{font-family:var(--display);font-size:24px;font-weight:700;color:var(--ink);}
 .nl-contact-sub{font-size:14px;color:var(--mid);margin-bottom:6px;}
-.nl-mail{display:inline-block;color:var(--orange);font-weight:600;font-size:17px;text-decoration:none;direction:ltr;unicode-bidi:embed;}
+.nl-mail{display:inline-block;max-width:100%;margin:0 0 10px;color:var(--orange);font-weight:600;font-size:17px;text-decoration:none;direction:ltr;unicode-bidi:embed;overflow-wrap:anywhere;}
+.nl-mail[hidden]{display:none;}
 .nl-mail:hover{text-decoration:underline;text-underline-offset:5px;}
 
 /* ── footer: back cover ── */
@@ -957,6 +958,7 @@ body.dark #mob-search-results{background:#17120F;border-color:#352A23;}
 <div class="newsletter" id="newsletter" data-section="newsletter">
 <div class="nl-paper">
   <div class="nl-logo">وَرَق</div>
+  <a class="nl-mail" id="nl-mail" hidden></a>
   <div class="nl-title" id="nl-title">اشترك في وَرَق مجاناً</div>
   <div class="nl-sub" id="nl-sub">احصل على كل عدد جديد في بريدك الإلكتروني</div>
   <div class="nl-form"><input class="nl-input" type="email" placeholder="بريدك الإلكتروني" id="nl-input" aria-label="بريدك الإلكتروني"><button type="button" class="nl-btn" id="nl-btn">اشترك الآن</button></div>
@@ -1144,7 +1146,7 @@ body.dark #mob-search-results{background:#17120F;border-color:#352A23;}
 </script>
 <script>
 /* يتأكد أن الزائر يرى آخر نسخة مرفوعة (GitHub يحتفظ بالصفحة القديمة ١٠ دقائق) */
-var WARAQ_BUILD = '20261128200620';
+var WARAQ_BUILD = '20261223033300';
 (function(){
   if (WARAQ_BUILD === 'dev' || /[?&]preview=1/.test(location.search)) return;
   fetch('version.json?t=' + Date.now(), {cache: 'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
@@ -1834,7 +1836,13 @@ function applyContacts(so) {
       if (p[0] === 'email') { a.href = 'mailto:' + v; a.textContent = v; } else { a.href = v; a.textContent = p[1]; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
     });
   }
-  if (so.email) { var m = document.querySelector('.nl-mail'); if (m) { m.href = 'mailto:' + so.email; m.textContent = so.email; } }
+}
+/* البريد تحت كلمة «وَرَق» في بطاقة الاشتراك: ينكتب من لوحة التحكم (قسم الاشتراك والفوتر). لو فاضي أو مو بريد ما يظهر شي */
+function applyNlMail(v) {
+  var a = document.getElementById('nl-mail'); if (!a) return;
+  v = String(v || '').trim(); var ok = /^[^\s@<>"'?&]+@[^\s@<>"'?&]+\.[^\s@<>"'?&]+$/.test(v);
+  a.hidden = !ok; a.textContent = ok ? v : '';
+  if (ok) a.href = 'mailto:' + v; else a.removeAttribute('href');
 }
 var WARAQ_LABELS = {
   sub_btn: ['#sub-btn', '#mob-sub'], login_btn: ['.header-actions .btn-ghost', '.mob-actions .btn-ghost'], nl_btn: ['#nl-btn'], mp_btn: ['#mp-btn'],
@@ -2693,7 +2701,7 @@ function applySettings(rows) {
   if (s.issue) { se('hero-title', s.issue.hero_title); se('hero-body', s.issue.hero_body); se('hero-by', s.issue.hero_by); if (s.issue.hero_badge) { var hb = document.getElementById('hero-badge'); if (hb) hb.textContent = s.issue.hero_badge; } if (s.issue.quote) { var qt = document.getElementById('quote-t'); if (qt) qt.textContent = '"' + s.issue.quote + '"'; } if (s.issue.num && s.issue.date) { var ml = document.getElementById('mh-left'); if (ml) ml.innerHTML = 'العدد ' + s.issue.num + '<br>' + s.issue.date + '<br>مجانية'; } }
   if (s.general) {
     if (s.general.name) { var nameEls = document.querySelectorAll('#mh-name[data-text-logo], .header-logo-text, #ft-logo-text, .nl-logo-text'); nameEls.forEach(function(el){ if(el) el.textContent = s.general.name; }); }
-    se('mh-tag', s.general.tagline); se('tb-txt', s.general.topbar); seH('ft-tag', s.general.footer_tag); se('ft-copy', s.general.copyright); se('nl-title', s.general.nl_title); se('nl-sub', s.general.nl_desc);
+    se('mh-tag', s.general.tagline); se('tb-txt', s.general.topbar); seH('ft-tag', s.general.footer_tag); se('ft-copy', s.general.copyright); se('nl-title', s.general.nl_title); se('nl-sub', s.general.nl_desc); applyNlMail(s.general.nl_mail);
   }
   if (s.social) { if (s.social.ig) { (document.getElementById('ig-lnk')||{}).href = s.social.ig; (document.getElementById('ft-ig')||{}).href = s.social.ig; } if (s.social.tt) { (document.getElementById('tt-lnk')||{}).href = s.social.tt; (document.getElementById('ft-tt')||{}).href = s.social.tt; } if (s.social.store) { (document.getElementById('store-lnk')||{}).href = s.social.store; (document.getElementById('ft-store')||{}).href = s.social.store; } if (s.social.brevo) window._brevoUrl = s.social.brevo; }
   if (s.ticker && s.ticker.length) { var t = document.getElementById('ticker-track'); if (t) t.innerHTML = s.ticker.concat(s.ticker).map(function(x) { return '<span>' + x + '</span>'; }).join(''); }
