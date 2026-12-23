@@ -500,17 +500,59 @@ window.WARAQ_DATA = {
   {
    "key": "social",
    "value": {
-    "brevo": "https://40fa257e.sibforms.com/serve/MUIFAAs2t8JnEnpIIb1YPZxp7s4j_iXpDl_WtHY_-0QqhqEVZNs3CMt-PkfSH1zFAn6r8lu4r6js89HhDhZnRctmIuvZUaGkuCCYbb5TFO4eze5ygb4m_pmLV0vIh0vpaDN5rTLB5lZEe54AM64AahtkkqXhxzdF_ovfa5HtpP6fhablxTMncfvGwZfmyTihg5YRHm9Uw9QKPzoGpg==",
-    "email": "",
+    "ig": "https://www.instagram.com/waraq_magazine?bqrl=MTk4am5kdndrNDNnZQ%3D%3D&utm_source=qr",
+    "tt": "https://www.tiktok.com/@waraq_magazine?_r=1&_t=ZS-9CS5zycyNL2",
     "store": "",
-    "wa": "",
-    "tt": "",
-    "ig": ""
+    "wa": "https://api.whatsapp.com/message/TKVEF4P73B37L1?autoload=1&app_absent=0",
+    "email": "waraq.magazine@gmail.com",
+    "brevo": "https://40fa257e.sibforms.com/serve/MUIFAAs2t8JnEnpIIb1YPZxp7s4j_iXpDl_WtHY_-0QqhqEVZNs3CMt-PkfSH1zFAn6r8lu4r6js89HhDhZnRctmIuvZUaGkuCCYbb5TFO4eze5ygb4m_pmLV0vIh0vpaDN5rTLB5lZEe54AM64AahtkkqXhxzdF_ovfa5HtpP6fhablxTMncfvGwZfmyTihg5YRHm9Uw9QKPzoGpg=="
    }
   },
   {
    "key": "social_links",
-   "value": []
+   "value": [
+    {
+     "type": "instagram",
+     "label": "Instagram",
+     "url": "https://www.instagram.com/waraq_magazine?bqrl=MTk4am5kdndrNDNnZQ%3D%3D&utm_source=qr",
+     "top": true,
+     "footer": true,
+     "bottom": true,
+     "_t": "instagram"
+    },
+    {
+     "type": "tiktok",
+     "label": "TikTok",
+     "url": "https://www.tiktok.com/@waraq_magazine?_r=1&_t=ZS-9CS5zycyNL2",
+     "top": true,
+     "footer": true,
+     "bottom": true
+    },
+    {
+     "type": "x",
+     "label": "X",
+     "url": "https://x.com/waraq_magazine?s=11&t=5nZrSXmXhTSuSnrKIKdH9w",
+     "top": true,
+     "footer": true,
+     "bottom": true
+    },
+    {
+     "type": "website",
+     "label": "وكالة رحلة ورق",
+     "url": "https://waraq-agency.com",
+     "top": false,
+     "footer": false,
+     "bottom": true
+    },
+    {
+     "type": "whatsapp",
+     "label": "WhatsApp",
+     "url": "https://api.whatsapp.com/message/TKVEF4P73B37L1?autoload=1&app_absent=0",
+     "top": true,
+     "footer": false,
+     "bottom": false
+    }
+   ]
   },
   {
    "key": "ticker",
