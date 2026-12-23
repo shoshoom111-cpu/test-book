@@ -674,6 +674,7 @@ input[type=color]{border-radius:2px;}
         <div class="card">
           <div class="card-hd"><span class="card-title">قسم الاشتراك والفوتر</span><button class="btn p sm" onclick="saveFooter()">حفظ</button></div>
           <div class="card-body">
+            <div class="fg"><label>الكلام فوق البريد</label><input type="text" id="s-nlnote" maxlength="200" autocomplete="off" placeholder="مثل: راسلنا على"><span style="font-size:12px;color:var(--mid);">يظهر في بطاقة الاشتراك بين كلمة «وَرَق» والبريد. اتركيه فارغاً لو ما تبينه يظهر.</span></div>
             <div class="fg"><label>البريد تحت كلمة «وَرَق»</label><input type="email" id="s-nlmail" dir="ltr" style="text-align:right;" autocomplete="off" placeholder="name@example.com"><span style="font-size:12px;color:var(--mid);">يظهر في بطاقة الاشتراك تحت كلمة «وَرَق». اتركيه فارغاً لو ما تبينه يظهر.</span></div>
             <div class="fg"><label>عنوان الاشتراك</label><input type="text" id="s-nltitle" value="اشترك في وَرَق مجاناً"></div>
             <div class="fg"><label>وصف الاشتراك</label><input type="text" id="s-nldesc" value="احصل على كل عدد جديد مباشرة في بريدك الإلكتروني"></div>
@@ -1219,7 +1220,7 @@ input[type=color]{border-radius:2px;}
 
 <script>
 /* يتأكد أن الزائر يرى آخر نسخة مرفوعة (GitHub يحتفظ بالصفحة القديمة ١٠ دقائق) */
-var WARAQ_BUILD = '20261223033300';
+var WARAQ_BUILD = '20261223053524';
 (function(){
   if (WARAQ_BUILD === 'dev' || /[?&]preview=1/.test(location.search)) return;
   fetch('version.json?t=' + Date.now(), {cache: 'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
@@ -1366,7 +1367,7 @@ async function loadSettings(){
   }
   heroLinkFill(s.issue||{}); rotLoad(s.hero_rotation||{}); authorsSettings = s.authors || {};
   if(s.issue){sv('s-htitle',s.issue.hero_title);sv('s-hbody',s.issue.hero_body);sv('s-hbadge',s.issue.hero_badge);sv('s-hby',s.issue.hero_by);sv('s-quote',s.issue.quote);sv('s-inum',s.issue.num);sv('s-idate',s.issue.date);syncPv();syncHero();}
-  if(s.general){sv('s-name',s.general.name);sv('s-tag',s.general.tagline);sv('s-topbar',s.general.topbar);sv('s-nlmail',s.general.nl_mail||'');sv('s-nltitle',s.general.nl_title);sv('s-nldesc',s.general.nl_desc);sv('s-ftag',s.general.footer_tag);sv('s-fcopy',s.general.copyright);syncPv();}
+  if(s.general){sv('s-name',s.general.name);sv('s-tag',s.general.tagline);sv('s-topbar',s.general.topbar);sv('s-nlmail',s.general.nl_mail||'');sv('s-nlnote',s.general.nl_note||'');sv('s-nltitle',s.general.nl_title);sv('s-nldesc',s.general.nl_desc);sv('s-ftag',s.general.footer_tag);sv('s-fcopy',s.general.copyright);syncPv();}
   socLoad(s);
   if(s.social){sv('s-ig',s.social.ig);sv('s-tt',s.social.tt);sv('s-store',s.social.store);if(s.social.wa)sv('s-wa',s.social.wa);if(s.social.email)sv('s-email',s.social.email);if(s.social.brevo)sv('s-brevo',s.social.brevo);}
   if(s.side_items&&Array.isArray(s.side_items)&&s.side_items.length){
@@ -1752,7 +1753,7 @@ async function saveFooter(){
   var mail=v('s-nlmail').trim();
   if(mail && !/^[^\s@<>"'?&]+@[^\s@<>"'?&]+\.[^\s@<>"'?&]+$/.test(mail)){toast('اكتبي البريد كاملاً، مثل name@example.com');document.getElementById('s-nlmail').focus();return;}
   var cur=await getCurSettings('general')||{};
-  var res=await sb.from('settings').upsert({key:'general',value:{...cur,nl_mail:mail,nl_title:v('s-nltitle'),nl_desc:v('s-nldesc'),footer_tag:v('s-ftag'),copyright:v('s-fcopy')}});
+  var res=await sb.from('settings').upsert({key:'general',value:{...cur,nl_mail:mail,nl_note:v('s-nlnote').trim(),nl_title:v('s-nltitle'),nl_desc:v('s-nldesc'),footer_tag:v('s-ftag'),copyright:v('s-fcopy')}});
   if(res&&res.error){toast('خطأ في الحفظ');return;}
   _settingsCache=null;
   toast('تم الحفظ!');
